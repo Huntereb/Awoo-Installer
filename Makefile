@@ -45,7 +45,12 @@ INCLUDES	:=	include include/ui include/data include/install include/nx include/n
 APP_TITLE	:=	Awoo Installer
 APP_AUTHOR	:=	Huntereb & Behemoth
 APP_VERSION	:=	1.3.6
+CLEAN_BUILD ?= 0
+ifeq ($(CLEAN_BUILD),1)
+ROMFS		:=	romfs_clean
+else
 ROMFS		:=	romfs
+endif
 
 #---------------------------------------------------------------------------------
 # options for code generation
@@ -166,10 +171,10 @@ ifneq ($(ROMFS),)
 	export NROFLAGS += --romfsdir=$(CURDIR)/$(ROMFS)
 endif
 
-.PHONY: $(BUILD) clean all
+.PHONY: $(BUILD) clean all romfs_clean
 
 #---------------------------------------------------------------------------------
-all: $(BUILD)
+all: $(ROMFS) $(BUILD)
 
 $(BUILD):
 	@[ -d $@ ] || mkdir -p $@
@@ -188,6 +193,11 @@ else
 	@rm -fr $(BUILD) $(TARGET).nsp $(TARGET).nso $(TARGET).npdm $(TARGET).elf
 endif
 
+romfs_clean:
+	@echo creating clean romfs...
+	mkdir -p romfs_clean
+	cp -r romfs/* romfs_clean/ 2>/dev/null || true
+	rm -rf romfs_clean/images/awoos
 
 #---------------------------------------------------------------------------------
 else

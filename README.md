@@ -18,6 +18,11 @@ Because Goldleaf tends to not "Just werk" when installing NSP files. I wanted a 
 
 If you want to do other things like manage installed tickets, titles, and user accounts, check out [Goldleaf](https://github.com/XorTroll/Goldleaf)!
 
+## Build Variants
+This project supports two build variants:
+- **Standard Build**: Includes all assets, including anime images. Build with `make`.
+- **Clean Build**: Excludes anime images for a minimal version. Build with `make CLEAN_BUILD=1`.
+
 ## Thanks to
 - HookedBehemoth for A LOT of contributions
 - Adubbz and other contributors for [Tinfoil](https://github.com/Adubbz/Tinfoil)
